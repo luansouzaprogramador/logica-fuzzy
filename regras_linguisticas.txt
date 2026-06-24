@@ -1,0 +1,23 @@
+SE QueueSec é Baixa E WaitTimeSec é Curto → GreenAdj é Reduzir
+    Poucos veículos e espera curta → não há necessidade de manter verde por muito tempo.
+
+SE QueueSec é Baixa E WaitTimeSec é Médio → GreenAdj é Manter
+    Poucos veículos, mas espera já razoável → manter o tempo de verde evita injustiça.
+
+SE QueueSec é Média E WaitTimeSec é Médio → GreenAdj é Manter
+    Fila moderada e espera moderada → equilíbrio, sem ajustes bruscos.
+
+SE QueueSec é Alta E WaitTimeSec é Curto → GreenAdj é Manter
+    Muitos veículos, mas espera ainda pequena → manter o tempo de verde evita congestionamento imediato.
+
+SE QueueSec é Alta E WaitTimeSec é Médio → GreenAdj é Aumentar
+    Muitos veículos e espera razoável → aumentar o tempo de verde ajuda a aliviar a fila.
+
+SE QueueSec é Alta E WaitTimeSec é Longo → GreenAdj é Aumentar
+    Pior caso: Fila longa e espera longa → aumentar significativamente o tempo de verde.
+
+SE QueueSec é Baixa E WaitTimeSec é Longo → GreenAdj é Manter  
+    Isso cobre o caso em que há poucos veículos, mas alguém já esperou bastante. O sistema evita injustiça e mantém o tempo de verde.
+
+SE QueueSec é Média E WaitTimeSec é Curto → GreenAdj é Manter  
+    Isso cobre o caso em que há uma fila moderada, mas o tempo de espera ainda é pequeno. O sistema não aumenta nem reduz, apenas mantém.
